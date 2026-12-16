@@ -12,7 +12,7 @@ jobs:
 
          steps:
            - name: System-check
-               run: |
+             run: |
                  echo "Starting system check"
                  df -h
                  free -h
