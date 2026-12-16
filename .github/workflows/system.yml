@@ -2,21 +2,18 @@ name: System Information
 
 on:
   push:
-    branches:
-       - main
+     branches:
+          - main
 
 
 jobs:
-   system-check:
-           runs-on: ubuntu-latest
+  system-check:
+         runs-on: ubuntu-latest
 
-
-           steps:
-             - name: Starting system check
+         steps:
+           - name: System-check
                run: |
                  echo "Starting system check"
-                 whoami
                  df -h
                  free -h
-                 date +%d-%m-%Y
-
+                 date
