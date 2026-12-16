@@ -1,0 +1,40 @@
+name: DevOps Pipeline
+
+on:
+  push:
+   branches:
+       - main
+
+
+
+jobs:
+   build:
+     runs-on: ubuntu-latest
+      - name: Build application
+        run:
+            echo "Building application"
+
+   test:
+     needs: build
+     runs-on: ubuntu-latest
+      steps:
+        - name: Test application
+          run:
+            echo"Testing application
+
+   security:
+         needs: build
+         runs-on: ubuntu-latest
+            steps:
+              - name: Security check
+                run:
+                   echo "Scanning application"
+
+   deploy:
+         needs: [test,security]
+         runs-on: ubuntu-latest
+           steps:
+             - name: Deploy application
+               run: echo "Deploying application"
+
+
