@@ -1,0 +1,31 @@
+name: Actions Practice
+
+on:
+  push:
+    branches:
+          - main
+
+
+jobs:
+   setup:
+      runs-on: ubuntu-latest
+      steps:
+        - name: List files
+          run: ls -la
+
+        - name: check Repository
+          uses: actions/checkout@v4
+
+        - name: List files again
+          run: ls -la
+
+        - name: Setup Python
+          uses: actions/setup-python@v5
+          with:
+            python-version: '3.12'
+
+        - name: Check python version
+          run: python --version
+
+        - name: Check git --version
+          run: git --version 
